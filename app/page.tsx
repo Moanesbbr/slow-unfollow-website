@@ -1,0 +1,523 @@
+import {
+  ArrowRight,
+  CalendarDays,
+  Check,
+  ChevronDown,
+  EyeOff,
+  FlaskConical,
+  HardDrive,
+  Image as ImageIcon,
+  Lock,
+  MessageCircle,
+  Moon,
+  Send,
+  ShieldCheck,
+  Star,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { CopyCommand } from "@/components/copy-command";
+import { LiveActivity, Reveal, Tour, type TourStop } from "@/components/motion";
+import { PaceDiagram } from "@/components/pace-diagram";
+import { GithubMark, JsonLd, SectionHead, TONE, WindowFrame } from "@/components/ui";
+import { FAQ, FEATURES, FOOTPRINT, GUIDES, INSTALL, SAFETY, SITE, STEPS } from "@/lib/site";
+
+const ICONS: Record<string, LucideIcon> = {
+  send: Send,
+  users: Users,
+  star: Star,
+  message: MessageCircle,
+  calendar: CalendarDays,
+  image: ImageIcon,
+  shield: ShieldCheck,
+  moon: Moon,
+};
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE.url}/#app`,
+      name: SITE.name,
+      description: SITE.description,
+      url: `${SITE.url}/`,
+      applicationCategory: "UtilitiesApplication",
+      applicationSubCategory: "Social media management",
+      operatingSystem: "Windows 10, Windows 11",
+      softwareVersion: SITE.version,
+      softwareRequirements: SITE.requirements,
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+      downloadUrl: SITE.github,
+      installUrl: `${SITE.url}/#get`,
+      screenshot: [`${SITE.url}/screenshots/dark-01-home.png`, `${SITE.url}/screenshots/dark-03-requests.png`],
+      featureList: FEATURES.map((f) => f.title),
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": `${SITE.url}/#organization` },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${SITE.url}/#source`,
+      name: `${SITE.name} source code`,
+      codeRepository: SITE.github,
+      programmingLanguage: "Python",
+      runtimePlatform: "Windows",
+      license: "https://opensource.org/licenses/MIT",
+      targetProduct: { "@id": `${SITE.url}/#app` },
+    },
+    {
+      "@type": "HowTo",
+      "@id": `${SITE.url}/#how`,
+      name: "How to clean up your Instagram following list slowly with SlowUnfollow",
+      description: "A 4-step setup: your data, your goal, who stays, sign in.",
+      step: STEPS.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/#faq`,
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+
+export default function Home() {
+  return (
+    <>
+      <JsonLd data={pageJsonLd} />
+      <Hero />
+      <Marquee />
+      <Facts />
+      <Why />
+      <How />
+      <Requests />
+      <Features />
+      <Safety />
+      <Footprint />
+      <Privacy />
+      <Get />
+      <Faq />
+      <Closing />
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------- hero */
+
+function Hero() {
+  return (
+    <section className="relative isolate overflow-hidden pb-10 pt-36 md:pt-44">
+      <div className="grid-fade absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="glow -z-10 left-1/2 top-24 h-[420px] w-[760px] -translate-x-1/2 bg-[radial-gradient(closest-side,#6d5dfc,transparent)]" aria-hidden="true" />
+      <div className="container-page flex flex-col items-center text-center">
+        <p className="pill animate-rise">
+          <span className="size-1.5 rounded-full bg-green shadow-[0_0_10px_#4ade80]" />
+          Free &amp; open source · Early preview {SITE.version}
+        </p>
+        <h1 className="h-display mt-7 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)]">
+          <span className="line-mask"><span style={{ "--d": "80ms" } as CSSProperties}>Unfollow at a</span></span>
+          <span className="line-mask">
+            <span style={{ "--d": "190ms" } as CSSProperties}>
+              <span className="serif-accent text-accent-bright">human</span> pace.
+            </span>
+          </span>
+        </h1>
+        <p className="mt-6 max-w-2xl animate-rise text-[clamp(1.05rem,1.6vw,1.25rem)] leading-relaxed text-muted [animation-delay:160ms]">
+          See who doesn&apos;t follow you back and every follow request you sent that is still waiting, then clean up your
+          Instagram slowly while you work. From Instagram&apos;s own data download.{" "}
+          <span className="text-body">It never sees your password.</span>
+        </p>
+        <div className="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
+          <Link href="#get" className="btn btn-primary">
+            Get it free for Windows <ArrowRight className="size-4" />
+          </Link>
+          <a href={SITE.github} className="btn btn-secondary" rel="noopener">
+            <GithubMark className="size-4" /> View the source
+          </a>
+        </div>
+        <p className="mt-5 animate-rise font-mono text-[12px] text-faint [animation-delay:300ms]">
+          v{SITE.version} · Windows 10 &amp; 11 · MIT license · nothing leaves your PC
+        </p>
+      </div>
+      <div className="container-page relative mt-16 animate-rise [animation-delay:360ms] md:mt-20">
+        <WindowFrame src="/videos/app-demo-poster.jpg" video={{ mp4: "/videos/app-demo.mp4", webm: "/videos/app-demo.webm" }}
+                     alt="SlowUnfollow running: Home shows the cleanup working through the list at a human pace, then the People and Requests pages (made-up data)" />
+        <div className="absolute -bottom-8 right-6 hidden md:block lg:right-12">
+          <LiveActivity />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Marquee() {
+  const items = ["Never sees your password", "150–200 actions a day at most", "A live check before every click",
+    "48 h pause at the first sign of a block", "Test mode clicks nothing", "Your keep list wins, always",
+    "Every request you sent, even from 2016", "Nothing leaves your PC", "Free & open source (MIT)", "Windows 10 & 11"];
+  const row = (hidden: boolean) => (
+    <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
+      {items.map((t) => (
+        <li key={t} className="flex items-center gap-10 whitespace-nowrap text-[15px] text-muted">
+          {t}
+          <span className="size-1 rounded-full bg-accent/60" />
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <section aria-label="In short" className="marquee mt-20 overflow-hidden border-y border-line py-5 md:mt-24">
+      <div className="marquee-track">{row(false)}{row(true)}</div>
+    </section>
+  );
+}
+
+function Facts() {
+  const facts = [
+    { k: "150–200", v: "actions a day at most, with breaks and quiet hours" },
+    { k: "48 h", v: "pause at the first sign of a block, then half speed" },
+    { k: "0", v: "passwords seen, and no accounts, servers or trackers" },
+    { k: "10 MB", v: "of memory while it waits in the tray" },
+  ];
+  return (
+    <section aria-label="In numbers" className="container-page mt-16 md:mt-20">
+      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-4">
+        {facts.map((f, i) => (
+          <Reveal key={f.k} delay={i * 90} className="bg-bg p-6 md:p-7">
+            <dt className="h-display text-3xl md:text-4xl">{f.k}</dt>
+            <dd className="mt-2 text-[14px] leading-snug text-muted">{f.v}</dd>
+          </Reveal>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- why */
+
+function Why() {
+  const items = [
+    {
+      icon: EyeOff,
+      title: "Instagram hides a list",
+      text: "Its app doesn't show the follow requests you sent. Some have waited for years. Your data download has every one.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Fast tools get noticed",
+      text: "Instagram limits accounts that act in bursts. A slow, irregular pace with breaks lowers the risk. It can't remove it.",
+    },
+    {
+      icon: Lock,
+      title: "Your password stays yours",
+      text: "You sign in on Instagram's own page. The lists come from the official download, read on your PC in about a second.",
+    },
+  ];
+  return (
+    <section className="container-page mt-32 md:mt-40" aria-labelledby="why-title">
+      <SectionHead n="01" label="Why slow" title={<span id="why-title">Cleaning up shouldn&apos;t cost you your account.</span>}
+                   intro="Most unfollow tools ask for your password and race through thousands of accounts. SlowUnfollow works the other way round." />
+      <div className="mt-12 grid gap-4 md:grid-cols-3">
+        {items.map(({ icon: Icon, title, text }, i) => (
+          <Reveal as="article" key={title} delay={i * 110} className="card card-hover p-7">
+            <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-bright"><Icon className="size-5" /></span>
+            <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-ink">{title}</h3>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{text}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- how */
+
+function How() {
+  return (
+    <section id="how" className="container-page mt-32 md:mt-40" aria-labelledby="how-title">
+      <SectionHead n="02" label="How it works" title={<span id="how-title">Set up in four steps. Then forget it.</span>}
+                   intro="It explains what will happen before anything does. Then it works from the tray, starts with Windows, and carries on after a restart." />
+      <ol className="mt-12 grid gap-4 md:grid-cols-2">
+        {STEPS.map((s, i) => (
+          <Reveal as="li" key={s.n} delay={(i % 2) * 120} className="card card-hover group overflow-hidden">
+            <div className="p-7 pb-0">
+              <p className="font-mono text-[12px] text-accent-bright">{s.n}</p>
+              <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-ink">{s.title}</h3>
+              <p className="mt-2.5 max-w-md text-[15px] leading-relaxed text-muted">{s.text}</p>
+            </div>
+            <div className="mt-7 translate-y-2 px-7 transition-transform duration-500 group-hover:translate-y-0">
+              <WindowFrame src={s.image} alt={`Setup step ${s.n}, ${s.title}`} className="rounded-b-none"
+                           sizes="(min-width: 768px) 480px, 92vw" />
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- requests */
+
+function Requests() {
+  return (
+    <section className="relative isolate mt-32 overflow-x-clip md:mt-40" aria-labelledby="req-title">
+      <div className="glow -z-10 right-0 top-40 h-[360px] w-[520px] bg-[radial-gradient(closest-side,#a5c8ff,transparent)] opacity-20" aria-hidden="true" />
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div>
+          <SectionHead n="03" label="The list Instagram hides" title={<span id="req-title">Every request you sent. <span className="serif-accent text-sky">Still waiting.</span></span>} />
+          <p className="mt-5 text-[17px] leading-relaxed text-muted">
+            Requests to private accounts that never answered stay pending, some for years. Instagram&apos;s app has no screen
+            for them; your data download does. Filter by how long they&apos;ve waited, the year, who follows you, bot-like names
+            or words, then cancel exactly what you see.
+          </p>
+          <ul className="mt-7 space-y-3 text-[15px]">
+            {[
+              "Oldest first, with how long each has waited",
+              "Quick picks: everything older than a year, or three",
+              "Received requests too: accept people you follow, decline bot-like names (Beta)",
+              "Anyone you star is skipped",
+            ].map((t) => (
+              <li key={t} className="flex gap-3 text-body">
+                <Check className="mt-0.5 size-4 shrink-0 text-sky" /> {t}
+              </li>
+            ))}
+          </ul>
+          <Link href="/guides/see-follow-requests-you-sent-on-instagram" className="mt-8 inline-flex items-center gap-1.5 text-[15px] text-accent-bright hover:text-ink">
+            How to see the requests you sent <ArrowRight className="size-4" />
+          </Link>
+        </div>
+        <Reveal delay={150}>
+          <WindowFrame src="/screenshots/dark-03-requests.png" sizes="(min-width: 1024px) 600px, 92vw"
+                       alt="The Requests page: every follow request you sent that is still waiting, oldest first, with filters on the left" />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- features */
+
+const TOUR: TourStop[] = [
+  { key: "home", label: "Home", src: "/screenshots/dark-01-home.png", alt: "Home: what the cleanup is doing, progress, today against the daily limit and recent actions",
+    caption: "Home: progress and days left, today against the daily limit, recent actions in plain words." },
+  { key: "people", label: "People", src: "/screenshots/dark-02-people.png", alt: "People: goals and filters beside everyone, each with a pill saying what happens",
+    caption: "People: who goes and why, who stays and why. Every filter sits beside the list." },
+  { key: "requests", label: "Requests", src: "/screenshots/dark-03-requests.png", alt: "Requests: every follow request you sent that is still waiting, oldest first",
+    caption: "Requests: every request you sent that is still waiting, and the ones you received." },
+  { key: "years", label: "Year by year", src: "/screenshots/dark-04-years.png", alt: "Year by year: followers, likes and messages per year, and who you engage with most",
+    caption: "Year by year: your Instagram from your own data, with who you lost touch with." },
+  { key: "messages", label: "Messages", src: "/screenshots/dark-05-messages.png", alt: "Messages: every chat from your download, searchable",
+    caption: "Messages: every chat, read from the zip while you look. Search one chat or all of them." },
+  { key: "memories", label: "Memories", src: "/screenshots/dark-06-memories.png", alt: "Memories: your own stories and posts by year, with On this day",
+    caption: "Memories: your stories and posts, On this day, and save them all to a folder." },
+  { key: "security", label: "Security", src: "/screenshots/dark-07-security.png", alt: "Security check-up: two-factor, password age, new devices and what Instagram tracks",
+    caption: "Security: a check-up from Instagram's own records, each fix one click away." },
+];
+
+function Features() {
+  return (
+    <section id="features" className="container-page mt-32 md:mt-40" aria-labelledby="feat-title">
+      <SectionHead n="04" label="Features" title={<span id="feat-title">More than a cleanup.</span>}
+                   intro="The quick download (“Followers and following”, minutes to arrive) is all the cleanup needs. Instagram's full download unlocks the rest, read from the zip while you look." />
+      <Reveal className="card mt-12 p-5 md:p-8">
+        <Tour stops={TOUR} />
+      </Reveal>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {FEATURES.map((f, i) => {
+          const Icon = ICONS[f.icon];
+          return (
+            <Reveal as="article" key={f.title} delay={(i % 4) * 90} className="card card-hover p-7">
+              <span className={`grid size-11 place-items-center rounded-2xl ${TONE[f.tone]}`}><Icon className="size-5" /></span>
+              <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-ink">{f.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted">{f.text}</p>
+            </Reveal>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- safety */
+
+function Safety() {
+  return (
+    <section id="safety" className="container-page mt-32 md:mt-40" aria-labelledby="safety-title">
+      <SectionHead n="05" label="Built to lower the risk" title={<span id="safety-title">Careful by design, <span className="serif-accent text-green">at every click.</span></span>}
+                   intro="Every rule below comes from real use of the original bot. None of them can promise your account's safety; together they keep the cleanup well below what a busy person does by hand." />
+      <Reveal className="mt-12">
+        <PaceDiagram />
+      </Reveal>
+      <div className="mt-4 grid gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-2 lg:grid-cols-3">
+        {SAFETY.map((s, i) => (
+          <Reveal as="article" key={s.title} delay={(i % 3) * 90} className="bg-bg p-7">
+            <p className="font-mono text-[12px] text-faint">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-ink">{s.title}</h3>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{s.text}</p>
+          </Reveal>
+        ))}
+      </div>
+      <aside className="mt-6 flex gap-4 rounded-3xl bg-amber/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(251_191_36/0.18)]">
+        <ShieldCheck className="mt-0.5 size-5 shrink-0 text-amber" />
+        <p className="text-[14.5px] leading-relaxed text-body">
+          <strong className="font-semibold text-ink">Plainly:</strong> Instagram&apos;s terms don&apos;t allow automated actions,
+          and Instagram may limit or block accounts that use them. SlowUnfollow is built to lower that risk, but no tool can
+          promise your account&apos;s safety. You use it on your own account, at your own risk. Start with{" "}
+          <strong className="font-semibold text-ink">Test mode</strong>, which looks everything up and clicks nothing.
+        </p>
+      </aside>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- footprint */
+
+function Footprint() {
+  return (
+    <section className="container-page mt-32 md:mt-40" aria-labelledby="fp-title">
+      <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+        <SectionHead n="06" label="Light on your PC" title={<span id="fp-title">Start it. Forget it&apos;s there.</span>}
+                     intro="Measured with a 4,000-action cleanup. Chrome is the only heavy part, and it is open only in short sittings." />
+        <Reveal className="card overflow-x-auto">
+          {/* focusable: a region that scrolls sideways must be reachable by keyboard */}
+          <table tabIndex={0} className="w-full min-w-[520px] text-left text-[14.5px]">
+            <caption className="sr-only">Memory and CPU use of SlowUnfollow</caption>
+            <thead>
+              <tr className="border-b border-line text-[12px] uppercase tracking-[0.08em] text-faint">
+                <th scope="col" className="px-6 py-4 font-mono font-normal">Part</th>
+                <th scope="col" className="px-6 py-4 font-mono font-normal">RAM</th>
+                <th scope="col" className="px-6 py-4 font-mono font-normal">CPU</th>
+                <th scope="col" className="px-6 py-4 font-mono font-normal">When</th>
+              </tr>
+            </thead>
+            <tbody>
+              {FOOTPRINT.map((r) => (
+                <tr key={r.what} className="border-b border-line last:border-0">
+                  <th scope="row" className="px-6 py-4 font-medium text-ink">{r.what}</th>
+                  <td className="whitespace-nowrap px-6 py-4 font-mono tabular-nums text-body">{r.ram}</td>
+                  <td className="px-6 py-4 text-body">{r.cpu}</td>
+                  <td className="px-6 py-4 text-muted">{r.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- privacy */
+
+function Privacy() {
+  const items = [
+    { icon: HardDrive, title: "Everything stays on your PC", text: "Snapshots, settings, your keep list and what's done live in %APPDATA%\\SlowUnfollow. One button deletes all of it." },
+    { icon: Lock, title: "Never sees your password", text: "The sign-in lives in the app's own Chrome profile on your PC. The app can act with it, and never sends it anywhere." },
+    { icon: FlaskConical, title: "Open source, MIT", text: "No accounts, servers or telemetry. Read every line, and run Test mode first: it looks everything up and clicks nothing." },
+  ];
+  return (
+    <section className="container-page mt-32 md:mt-40" aria-labelledby="priv-title">
+      <SectionHead n="07" label="Your data" title={<span id="priv-title">Nothing leaves your PC.</span>} />
+      <div className="mt-12 grid gap-4 md:grid-cols-3">
+        {items.map(({ icon: Icon, title, text }, i) => (
+          <Reveal as="article" key={title} delay={i * 110} className="card card-hover p-7">
+            <Icon className="size-5 text-accent-bright" />
+            <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">{title}</h3>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{text}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- get it */
+
+function Get() {
+  return (
+    <section id="get" className="relative isolate mt-32 overflow-x-clip md:mt-40" aria-labelledby="get-title">
+      <div className="glow -z-10 left-1/2 top-10 h-[360px] w-[680px] -translate-x-1/2 bg-[radial-gradient(closest-side,#6d5dfc,transparent)] opacity-40" aria-hidden="true" />
+      <div className="container-page">
+        <Reveal className="card grid gap-10 p-8 md:p-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <p className="eyebrow"><span className="text-accent-bright">08</span> · Get it</p>
+            <h2 id="get-title" className="h-display mt-4 text-4xl md:text-5xl">Free. For Windows 10 and 11.</h2>
+            <p className="mt-5 text-[16.5px] leading-relaxed text-muted">
+              You need <span className="text-body">Google Chrome</span> and <span className="text-body">Python 3.11+</span>. A
+              one-click installer is on the roadmap. Then a 4-step setup walks you through the rest, in plain words.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={SITE.github} className="btn btn-primary" rel="noopener">
+                <GithubMark className="size-4" /> Get it on GitHub
+              </a>
+              <Link href="/guides/download-your-instagram-data" className="btn btn-secondary">
+                Get your Instagram data
+              </Link>
+            </div>
+          </div>
+          <CopyCommand lines={INSTALL} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- faq */
+
+function Faq() {
+  return (
+    <section id="faq" className="container-page mt-32 md:mt-40" aria-labelledby="faq-title">
+      <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
+        <div>
+          <SectionHead n="09" label="Questions" title={<span id="faq-title">Asked plainly, answered plainly.</span>} />
+          <p className="mt-5 text-[15px] leading-relaxed text-muted">
+            More in the{" "}
+            <Link href="/guides" className="text-accent-bright underline decoration-accent/40 underline-offset-4 hover:text-ink">guides</Link> and the{" "}
+            <a href={SITE.github} className="text-accent-bright underline decoration-accent/40 underline-offset-4 hover:text-ink" rel="noopener">README</a>.
+          </p>
+        </div>
+        <Reveal className="divide-y divide-line border-y border-line">
+          {FAQ.map((f) => (
+            <details key={f.q} className="group py-1">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-[17px] font-medium text-ink [&::-webkit-details-marker]:hidden">
+                <h3>{f.q}</h3>
+                <ChevronDown className="size-5 shrink-0 text-faint transition-transform duration-300 group-open:rotate-180" />
+              </summary>
+              <p className="pb-6 pr-10 text-[15px] leading-relaxed text-muted">{f.a}</p>
+            </details>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- closing */
+
+function Closing() {
+  return (
+    <section className="relative isolate mt-36 overflow-hidden md:mt-44" aria-labelledby="close-title">
+      <div className="grid-fade absolute inset-0 -z-10 rotate-180" aria-hidden="true" />
+      <Reveal className="container-page flex flex-col items-center text-center">
+        <h2 id="close-title" className="h-display max-w-3xl text-[clamp(2.5rem,6vw,4.5rem)]">
+          Your following list deserves a <span className="serif-accent text-accent-bright">slow</span> cleanup.
+        </h2>
+        <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted">
+          It takes weeks, not minutes, and only works while your PC is on. That slowness is the point.
+        </p>
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <Link href="#get" className="btn btn-primary">Get it free <ArrowRight className="size-4" /></Link>
+          <Link href="/guides" className="btn btn-secondary">Read the guides</Link>
+        </div>
+        <ul className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[14px] text-muted">
+          {GUIDES.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/guides/${g.slug}`} className="hover:text-ink">{g.title}</Link>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
+  );
+}
