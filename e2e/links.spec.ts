@@ -24,6 +24,17 @@ test("every link on every page goes somewhere real", async ({ page, request, bas
       await expect(page.locator(`#${hash}`), href).toHaveCount(1);
     }
   }
-  // external links are only to the project itself (no trackers, no third-party embeds)
-  for (const href of external) expect(href, href).toMatch(/^https:\/\/github\.com\/Moanesbbr\/slow-unfollow/);
+  // external links: the project itself, its code signing (SignPath requires these links) and the privacy
+  // policies of the services the app talks to. No trackers, no third-party embeds.
+  const allowed = [
+    /^https:\/\/github\.com\/Moanesbbr(\/slow-unfollow|\/?$)/,
+    /^https:\/\/about\.signpath\.io\/?$/,
+    /^https:\/\/signpath\.org\/?$/,
+    /^https:\/\/privacycenter\.instagram\.com\/policy\/?$/,
+    /^https:\/\/docs\.github\.com\/en\/site-policy\/privacy-policies\/github-general-privacy-statement$/,
+    /^https:\/\/policies\.google\.com\/privacy$/,
+    /^https:\/\/discord\.com\/privacy$/,
+    /^https:\/\/vercel\.com\/legal\/privacy-policy$/,
+  ];
+  for (const href of external) expect(allowed.some((r) => r.test(href)), href).toBe(true);
 });

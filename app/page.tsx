@@ -3,6 +3,7 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
+  Download,
   EyeOff,
   FlaskConical,
   HardDrive,
@@ -22,7 +23,7 @@ import { CopyCommand } from "@/components/copy-command";
 import { LiveActivity, Reveal, Tour, type TourStop } from "@/components/motion";
 import { PaceDiagram } from "@/components/pace-diagram";
 import { GithubMark, JsonLd, SectionHead, TONE, WindowFrame } from "@/components/ui";
-import { FAQ, FEATURES, FOOTPRINT, GUIDES, INSTALL, SAFETY, SITE, STEPS } from "@/lib/site";
+import { FAQ, FEATURES, FOOTPRINT, GUIDES, INSTALL, INSTALL_STEPS, SAFETY, SITE, STEPS } from "@/lib/site";
 
 const ICONS: Record<string, LucideIcon> = {
   send: Send,
@@ -51,7 +52,7 @@ const pageJsonLd = {
       softwareRequirements: SITE.requirements,
       license: "https://opensource.org/licenses/MIT",
       isAccessibleForFree: true,
-      downloadUrl: SITE.github,
+      downloadUrl: SITE.download,
       installUrl: `${SITE.url}/#get`,
       screenshot: [`${SITE.url}/screenshots/dark-01-home.png`, `${SITE.url}/screenshots/dark-03-requests.png`],
       featureList: FEATURES.map((f) => f.title),
@@ -138,7 +139,7 @@ function Hero() {
           </a>
         </div>
         <p className="mt-5 animate-rise font-mono text-[12px] text-faint [animation-delay:300ms]">
-          v{SITE.version} · Windows 10 &amp; 11 · MIT license · nothing leaves your PC
+          v{SITE.version} · Windows 10 &amp; 11 · MIT license · nothing about you leaves your PC
         </p>
       </div>
       <div className="container-page relative mt-16 animate-rise [animation-delay:360ms] md:mt-20">
@@ -154,8 +155,8 @@ function Hero() {
 
 function Marquee() {
   const items = ["Never sees your password", "150–200 actions a day at most", "A live check before every click",
-    "48 h pause at the first sign of a block", "Test mode clicks nothing", "Your keep list wins, always",
-    "Every request you sent, even from 2016", "Nothing leaves your PC", "Free & open source (MIT)", "Windows 10 & 11"];
+    "48 h pause at the first sign of a block", "Quit stops everything", "Your keep list wins, always",
+    "Every request you sent, even from 2016", "Your data stays on your PC", "Free & open source (MIT)", "Windows 10 & 11"];
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
       {items.map((t) => (
@@ -363,8 +364,8 @@ function Safety() {
         <p className="text-[14.5px] leading-relaxed text-body">
           <strong className="font-semibold text-ink">Plainly:</strong> Instagram&apos;s terms don&apos;t allow automated actions,
           and Instagram may limit or block accounts that use them. SlowUnfollow is built to lower that risk, but no tool can
-          promise your account&apos;s safety. You use it on your own account, at your own risk. Start with{" "}
-          <strong className="font-semibold text-ink">Test mode</strong>, which looks everything up and clicks nothing.
+          promise your account&apos;s safety. You use it on your own account, at your own risk. Want it even slower? Pick
+          the <strong className="font-semibold text-ink">Gentle</strong> pace in Settings.
         </p>
       </aside>
     </section>
@@ -414,11 +415,11 @@ function Privacy() {
   const items = [
     { icon: HardDrive, title: "Everything stays on your PC", text: "Snapshots, settings, your keep list and what's done live in %APPDATA%\\SlowUnfollow. One button deletes all of it." },
     { icon: Lock, title: "Never sees your password", text: "The sign-in lives in the app's own Chrome profile on your PC. The app can act with it, and never sends it anywhere." },
-    { icon: FlaskConical, title: "Open source, MIT", text: "No accounts, servers or telemetry. Read every line, and run Test mode first: it looks everything up and clicks nothing." },
+    { icon: FlaskConical, title: "Open source, MIT", text: "No accounts, servers or telemetry. Read every line: each installer is built from the public code by GitHub Actions. The only request besides Instagram is a daily check for a new version, with nothing about you in it." },
   ];
   return (
     <section className="container-page mt-32 md:mt-40" aria-labelledby="priv-title">
-      <SectionHead n="07" label="Your data" title={<span id="priv-title">Nothing leaves your PC.</span>} />
+      <SectionHead n="07" label="Your data" title={<span id="priv-title">Your data stays on your PC.</span>} />
       <div className="mt-12 grid gap-4 md:grid-cols-3">
         {items.map(({ icon: Icon, title, text }, i) => (
           <Reveal as="article" key={title} delay={i * 110} className="card card-hover p-7">
@@ -444,19 +445,52 @@ function Get() {
             <p className="eyebrow"><span className="text-accent-bright">08</span> · Get it</p>
             <h2 id="get-title" className="h-display mt-4 text-4xl md:text-5xl">Free. For Windows 10 and 11.</h2>
             <p className="mt-5 text-[16.5px] leading-relaxed text-muted">
-              You need <span className="text-body">Google Chrome</span> and <span className="text-body">Python 3.11+</span>. A
-              one-click installer is on the roadmap. Then a 4-step setup walks you through the rest, in plain words.
+              You need <span className="text-body">Google Chrome</span>. One installer, no Python and no administrator
+              rights. It updates itself, and a 4-step setup walks you through the rest, in plain words.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href={SITE.github} className="btn btn-primary" rel="noopener">
-                <GithubMark className="size-4" /> Get it on GitHub
+              <a href={SITE.download} className="btn btn-primary" rel="noopener">
+                <Download className="size-4" /> Download for Windows
               </a>
               <Link href="/guides/download-your-instagram-data" className="btn btn-secondary">
                 Get your Instagram data
               </Link>
             </div>
+            <p className="mt-4 font-mono text-[12px] text-faint">
+              {SITE.installer} · v{SITE.version} · ~50 MB ·{" "}
+              <a href={SITE.releases} className="underline decoration-line underline-offset-4 hover:text-ink" rel="noopener">all versions</a> ·{" "}
+              <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">Code signing policy</Link> ·{" "}
+              <Link href="/privacy" className="underline decoration-line underline-offset-4 hover:text-ink">Privacy policy</Link>
+            </p>
+            <p className="mt-2 text-[12.5px] text-faint">
+              Free code signing provided by{" "}
+              <a href="https://about.signpath.io" className="underline decoration-line underline-offset-4 hover:text-ink" rel="noopener">SignPath.io</a>,
+              certificate by{" "}
+              <a href="https://signpath.org" className="underline decoration-line underline-offset-4 hover:text-ink" rel="noopener">SignPath Foundation</a>{" "}
+              (applied for; until then the installer is unsigned).
+            </p>
           </div>
-          <CopyCommand lines={INSTALL} />
+          <div className="w-full min-w-0 max-w-xl">
+            <ol className="space-y-4">
+              {INSTALL_STEPS.map((step, i) => (
+                <li key={step} className="flex gap-4">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent/15 font-mono text-[12px] text-accent-bright">
+                    {i + 1}
+                  </span>
+                  <p className="pt-0.5 text-[15px] leading-relaxed text-body">{step}</p>
+                </li>
+              ))}
+            </ol>
+            <details className="group mt-7">
+              <summary className="flex cursor-pointer list-none items-center gap-2 text-[14px] text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
+                <ChevronDown className="size-4 transition-transform duration-300 group-open:rotate-180" />
+                <GithubMark className="size-4" /> From the source code (Python 3.11+)
+              </summary>
+              <div className="mt-4">
+                <CopyCommand lines={INSTALL} />
+              </div>
+            </details>
+          </div>
         </Reveal>
       </div>
     </section>

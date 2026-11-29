@@ -96,6 +96,7 @@ test("the install commands copy in one click", async ({ page, context, browserNa
   test.skip(browserName !== "chromium", "only Chromium lets a test read the clipboard");
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.locator("#get").scrollIntoViewIfNeeded();
+  await page.locator("#get summary").click();                 // folded under the installer steps
   await page.getByRole("button", { name: "Copy the install commands" }).click();
   await expect(page.getByRole("button", { name: "Copy the install commands" })).toContainText("Copied");
   const text = await page.evaluate(() => navigator.clipboard.readText());

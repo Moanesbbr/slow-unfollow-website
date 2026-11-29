@@ -7,6 +7,7 @@ export const PAGES = [
   "/guides/see-who-doesnt-follow-you-back-on-instagram",
   "/guides/download-your-instagram-data",
   "/privacy",
+  "/code-signing",
 ];
 
 /** Every test fails on a console error, an uncaught exception or a failed request on our own origin. */

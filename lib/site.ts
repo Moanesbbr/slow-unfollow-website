@@ -20,10 +20,14 @@ export const SITE = {
   description:
     "Free, open-source Windows app: see who doesn't follow you back on Instagram and every request you sent, then clean up slowly. Never sees your password.",
   version: "0.1.0",
-  updated: "2026-11-28",
+  updated: "2026-11-29",
   github: "https://github.com/Moanesbbr/slow-unfollow",
+  /** Always the newest installer (the release carries a copy without the version in its name). */
+  download: "https://github.com/Moanesbbr/slow-unfollow/releases/latest/download/SlowUnfollow-setup.exe",
+  releases: "https://github.com/Moanesbbr/slow-unfollow/releases",
+  installer: "SlowUnfollow-setup.exe",
   license: "MIT",
-  requirements: "Windows 10 or 11, Google Chrome, Python 3.11+",
+  requirements: "Windows 10 or 11 and Google Chrome",
   keywords: [
     "Instagram unfollow app",
     "who doesn't follow me back Instagram",
@@ -38,6 +42,15 @@ export const SITE = {
   ],
 } as const;
 
+/** Installing the app: what the download page and llms-full.txt say. */
+export const INSTALL_STEPS = [
+  "Download SlowUnfollow-setup.exe (about 50 MB).",
+  "Run it. The installer isn't code-signed yet, so Windows may say “Windows protected your PC”: click More info → Run anyway.",
+  "Leave “Start SlowUnfollow with Windows” ticked, so the cleanup carries on after a restart. No administrator rights or Python needed.",
+  "SlowUnfollow opens, and a 4-step setup walks you through the rest.",
+];
+
+/** Running it from the source code instead (developers). */
 export const INSTALL = [
   `git clone ${SITE.github}.git`,
   "cd slow-unfollow",
@@ -168,6 +181,14 @@ export const FAQ = [
     a: "Yes. It is open source under the MIT license, with no pricing, no accounts, no servers and no telemetry. Everything runs and stays on your PC.",
   },
   {
+    q: "How do I install and update it?",
+    a: "Download SlowUnfollow-setup.exe and run it: no Python or administrator rights needed. Once a day the app asks GitHub whether a new version is out (nothing about you is sent) and offers to install it with one click; the cleanup pauses for the update and carries on after it. You can turn the check off in Settings.",
+  },
+  {
+    q: "Why does Windows say “Windows protected your PC”?",
+    a: "The installer isn't code-signed yet, so Windows doesn't know it. Click More info → Run anyway. Every installer is built from the public source code by GitHub Actions, and signing through a free program for open-source projects is planned.",
+  },
+  {
     q: "Does it see my Instagram password?",
     a: "No. You type it into Instagram's own login page, in a Chrome window the app uses only for this. Instagram's sign-in cookie then stays in that window's profile folder on your PC. The app can act with that sign-in, which is how it works; it never sends it anywhere.",
   },
@@ -192,12 +213,12 @@ export const FAQ = [
     a: "Yes, for the cleanup: its checks read Instagram's English buttons. If your Instagram is in another language, it stops and asks you to switch (Settings → Language on instagram.com). Your lists, sent requests and keep list work in any language.",
   },
   {
-    q: "Can I try it without it doing anything?",
-    a: "Yes. Test mode (Settings) looks everything up and clicks nothing. Since this is an early preview (0.1.0), that is the recommended way to start.",
+    q: "Can I stop it, or watch it closely?",
+    a: "Yes. Pause on Home (or in the tray) holds it; Quit in the tray menu stops everything until you press Start again. To go slower, pick the Gentle pace in Settings (60–100 actions a day); Home and the activity log show every lookup and action with its time."
   },
   {
     q: "Does it work on Mac or Linux?",
-    a: "The insights and the command line work anywhere Python runs. The cleanup and the app's tray and start-up features are built and tested for Windows 10 and 11 only.",
+    a: "The app is for Windows 10 and 11 only. From the source code, the insights and the command line run anywhere Python runs; the cleanup, the tray and starting with your PC are Windows only.",
   },
   {
     q: "Can I undo an unfollow?",
@@ -276,7 +297,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Clean up slowly, if you want to",
         paragraphs: [
-          "If you start a cleanup, it works at 150–200 actions a day at most, with breaks and quiet hours, checking every account live right before acting. Start with Test mode, which looks everything up and clicks nothing.",
+          "If you start a cleanup, it works at 150–200 actions a day at most, with breaks and quiet hours, checking every account live right before acting. Pick the Gentle pace if you want it even slower.",
         ],
       },
     ],

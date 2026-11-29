@@ -76,8 +76,8 @@ export function Footer() {
             SlowUnfollow
           </Link>
           <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-muted">
-            Free and open source (MIT). Requires {SITE.requirements}. Nothing leaves your PC: no accounts, no servers, no
-            telemetry.
+            Free and open source (MIT). Requires {SITE.requirements}. Nothing about you leaves your PC: no accounts, no servers,
+            no telemetry.
           </p>
         </div>
         <div>
@@ -95,7 +95,8 @@ export function Footer() {
             <li><Link className="text-muted hover:text-ink" href="/guides">Guides</Link></li>
             <li><a className="text-muted hover:text-ink" href={SITE.github} rel="noopener">Source code on GitHub</a></li>
             <li><a className="text-muted hover:text-ink" href={`${SITE.github}/issues`} rel="noopener">Report a bug</a></li>
-            <li><Link className="text-muted hover:text-ink" href="/privacy">Privacy</Link></li>
+            <li><Link className="text-muted hover:text-ink" href="/privacy">Privacy policy</Link></li>
+            <li><Link className="text-muted hover:text-ink" href="/code-signing">Code signing policy</Link></li>
           </ul>
         </div>
       </div>
