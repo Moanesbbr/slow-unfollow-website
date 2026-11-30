@@ -14,7 +14,7 @@ export function llmsTxt(): string {
     `- [Home](${SITE.url}/): what it does, how it works, how it lowers the risk, install, FAQ`,
     `- [Guides](${SITE.url}/guides): plain answers about Instagram lists`,
     `- [Privacy policy](${SITE.url}/privacy): no cookies, no analytics; the app keeps everything on the PC; every connection it makes`,
-    `- [Code signing policy](${SITE.url}/code-signing): how the installers are built and signed`,
+    `- [Verify the installer](${SITE.url}/code-signing): how the installer is built and how to check its SHA-256`,
     "",
     "## Guides",
     "",

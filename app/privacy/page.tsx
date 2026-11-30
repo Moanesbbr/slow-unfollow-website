@@ -101,7 +101,7 @@ export default function Privacy() {
           It installs for your Windows user only, without administrator rights, and changes nothing outside the app&apos;s
           folder, its Start menu entry, an optional desktop shortcut and, if you leave it ticked, a “Start with Windows”
           shortcut. The uninstaller removes all of it. Installers are built from the public source code by GitHub Actions;
-          see the <Link href="/code-signing" className={a}>code signing policy</Link>.
+          see <Link href="/code-signing" className={a}>how to verify the installer</Link>.
         </p>
 
         <h2>This website</h2>

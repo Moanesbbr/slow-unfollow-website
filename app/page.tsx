@@ -459,15 +459,13 @@ function Get() {
             <p className="mt-4 font-mono text-[12px] text-faint">
               {SITE.installer} · v{SITE.version} · ~50 MB ·{" "}
               <a href={SITE.releases} className="underline decoration-line underline-offset-4 hover:text-ink" rel="noopener">all versions</a> ·{" "}
-              <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">Code signing policy</Link> ·{" "}
+              <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">Verify the installer</Link> ·{" "}
               <Link href="/privacy" className="underline decoration-line underline-offset-4 hover:text-ink">Privacy policy</Link>
             </p>
             <p className="mt-2 text-[12.5px] text-faint">
-              Free code signing provided by{" "}
-              <a href="https://about.signpath.io" className="underline decoration-line underline-offset-4 hover:text-ink" rel="noopener">SignPath.io</a>,
-              certificate by{" "}
-              <a href="https://signpath.org" className="underline decoration-line underline-offset-4 hover:text-ink" rel="noopener">SignPath Foundation</a>{" "}
-              (applied for; until then the installer is unsigned).
+              The installer isn&apos;t code-signed yet, so Windows may warn the first time (More info → Run anyway). It&apos;s
+              built from the public source code by GitHub Actions, and you can{" "}
+              <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">check that yours is that one</Link>.
             </p>
           </div>
           <div className="w-full min-w-0 max-w-xl">

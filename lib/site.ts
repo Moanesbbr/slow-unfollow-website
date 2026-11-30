@@ -19,8 +19,8 @@ export const SITE = {
   // ≤160 characters: what search results show in full
   description:
     "Free, open-source Windows app: see who doesn't follow you back on Instagram and every request you sent, then clean up slowly. Never sees your password.",
-  version: "0.1.0",
-  updated: "2026-11-29",
+  version: "0.1.3",
+  updated: "2026-11-30",
   github: "https://github.com/Moanesbbr/slow-unfollow",
   /** Always the newest installer (the release carries a copy without the version in its name). */
   download: "https://github.com/Moanesbbr/slow-unfollow/releases/latest/download/SlowUnfollow-setup.exe",
@@ -244,7 +244,7 @@ export const GUIDES: Guide[] = [
     description:
       "Instagram's app doesn't list the follow requests you sent. Here is where they are, and how to see and cancel the ones still waiting.",
     answer:
-      "Instagram's app doesn't show the follow requests you've sent. They are in your Instagram data download, in the file pending_follow_requests inside connections/followers_and_following. Download “Followers and following” (JSON, all time) from Accounts Center → Your information and permissions → Download your information, then open that file, or open the zip with SlowUnfollow to see every waiting request with its date.",
+      "Instagram's app doesn't show the follow requests you've sent. They are in your Instagram data download, in the file pending_follow_requests inside connections/followers_and_following. Export “Followers and following” (JSON, all time) from Accounts Center → Your information and permissions → Export your information, then open that file, or open the zip with SlowUnfollow to see every waiting request with its date.",
     sections: [
       {
         heading: "Where the list is",
@@ -255,11 +255,11 @@ export const GUIDES: Guide[] = [
       {
         heading: "Get it in a few minutes",
         steps: [
-          "Open Instagram's Download your information page (Accounts Center → Your information and permissions → Download your information).",
-          "Choose Download or transfer information → your account → Some of your information.",
-          "Tick only Followers and following.",
-          "Choose Download to device, date range All time, format JSON.",
-          "Press Create files. Instagram emails you when it's ready, usually within minutes.",
+          "Open Instagram's Export your information page (Accounts Center → Your information and permissions → Export your information).",
+          "Press Create export → your Instagram account → Export to device.",
+          "Customize information: keep only Followers and following.",
+          "Set Date range to All time and Format to JSON (Instagram picks Last year and HTML), then Start export.",
+          "Usually within minutes it's under Available downloads on the same page, and Instagram emails you. Press Download.",
         ],
       },
       {
@@ -288,7 +288,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Compare the lists",
         steps: [
-          "Request “Followers and following” in JSON from Instagram's Download your information page.",
+          "Request “Followers and following” from Instagram's Export your information page: Date range All time, Format JSON.",
           "Open SlowUnfollow: it finds the zip in your Downloads folder.",
           "Read the numbers: mutuals, people who don't follow you back, and followers you don't follow back.",
           "Star anyone you want to keep. Mutuals and Close Friends stay automatically.",
@@ -309,17 +309,23 @@ export const GUIDES: Guide[] = [
     description:
       "Step by step: request only the followers and following part of your Instagram data, in JSON, so it arrives in minutes instead of days.",
     answer:
-      "In Instagram go to Accounts Center → Your information and permissions → Download your information → Download or transfer information → your account → Some of your information, tick only Followers and following, choose Download to device, All time, JSON, and press Create files. It usually arrives within minutes as a zip named like instagram-yourname-YYYY-MM-DD.zip.",
+      "In Instagram go to Accounts Center → Your information and permissions → Export your information → Create export → your account → Export to device. Under Customize information keep only Followers and following, set Date range to All time and Format to JSON, and press Start export. It usually arrives within minutes as a zip named like instagram-yourname-YYYY-MM-DD.zip.",
     sections: [
       {
         heading: "The steps",
         steps: [
-          "Open Download your information: accountscenter.instagram.com/info_and_permissions/dyi/ (or in the app: Settings → Accounts Center → Your information and permissions).",
-          "Choose Download or transfer information → your Instagram account → Some of your information.",
-          "Tick only Followers and following.",
-          "Choose Download to device, then Date range: All time, Format: JSON (not HTML).",
-          "Press Create files. Instagram emails you when it's ready.",
-          "Back on the same page, press Download. The zip lands in your Downloads folder.",
+          "Open Export your information: accountscenter.instagram.com/info_and_permissions/dyi/ (or in the app: Settings → Accounts Center → Your information and permissions).",
+          "Press Create export → your Instagram account → Export to device.",
+          "Customize information: keep only Followers and following.",
+          "Date range: All time. Format: JSON.",
+          "Press Start export. Instagram emails you when it's ready.",
+          "Back on the same page, under Available downloads, press Download. The zip lands in your Downloads folder.",
+        ],
+      },
+      {
+        heading: "Two defaults to change",
+        paragraphs: [
+          "Instagram picks HTML and Last year. HTML is made for reading in a browser, and SlowUnfollow can't read it. With Last year, everyone who followed you before that is missing from the list, so they would look like people who don't follow you back. SlowUnfollow refuses both and says why, but it saves you a second request to get them right the first time.",
         ],
       },
       {

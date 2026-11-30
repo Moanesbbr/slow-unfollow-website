@@ -96,7 +96,7 @@ export function Footer() {
             <li><a className="text-muted hover:text-ink" href={SITE.github} rel="noopener">Source code on GitHub</a></li>
             <li><a className="text-muted hover:text-ink" href={`${SITE.github}/issues`} rel="noopener">Report a bug</a></li>
             <li><Link className="text-muted hover:text-ink" href="/privacy">Privacy policy</Link></li>
-            <li><Link className="text-muted hover:text-ink" href="/code-signing">Code signing policy</Link></li>
+            <li><Link className="text-muted hover:text-ink" href="/code-signing">Verify the installer</Link></li>
           </ul>
         </div>
       </div>
