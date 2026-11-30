@@ -34,9 +34,10 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-1.5">
-          <a href={SITE.github} className="hidden rounded-full p-2.5 text-muted transition-colors hover:bg-white/[0.06] hover:text-ink sm:block"
-             aria-label="SlowUnfollow on GitHub" rel="noopener">
-            <GithubMark />
+          <a href={SITE.github} className="hidden h-10 items-center gap-2 rounded-full px-3.5 text-[14px] text-muted shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)] transition-colors hover:bg-white/[0.06] hover:text-ink sm:flex"
+             aria-label="Star SlowUnfollow on GitHub" rel="noopener">
+            <GithubMark className="size-4" />
+            <span>Star</span>
           </a>
           <Link href="/#get" className="btn btn-primary h-10 px-4 text-[14px]">
             Get it free
@@ -93,7 +94,8 @@ export function Footer() {
           <p className="eyebrow">More</p>
           <ul className="mt-4 space-y-2.5 text-[14px]">
             <li><Link className="text-muted hover:text-ink" href="/guides">Guides</Link></li>
-            <li><a className="text-muted hover:text-ink" href={SITE.github} rel="noopener">Source code on GitHub</a></li>
+            <li><a className="text-muted hover:text-ink" href={SITE.github} rel="noopener">★ Star it on GitHub</a></li>
+            <li><Link className="text-muted hover:text-ink" href="/#help">Help it grow</Link></li>
             <li><a className="text-muted hover:text-ink" href={`${SITE.github}/issues`} rel="noopener">Report a bug</a></li>
             <li><Link className="text-muted hover:text-ink" href="/privacy">Privacy policy</Link></li>
             <li><Link className="text-muted hover:text-ink" href="/code-signing">Verify the installer</Link></li>

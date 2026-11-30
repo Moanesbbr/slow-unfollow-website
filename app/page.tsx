@@ -3,15 +3,18 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
+  CodeXml,
   Download,
   EyeOff,
   FlaskConical,
   HardDrive,
   Image as ImageIcon,
+  Lightbulb,
   Lock,
   MessageCircle,
   Moon,
   Send,
+  Share2,
   ShieldCheck,
   Star,
   Users,
@@ -20,6 +23,7 @@ import {
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { CopyCommand } from "@/components/copy-command";
+import { CopyLink } from "@/components/copy-link";
 import { LiveActivity, Reveal, Tour, type TourStop } from "@/components/motion";
 import { PaceDiagram } from "@/components/pace-diagram";
 import { GithubMark, JsonLd, SectionHead, TONE, WindowFrame } from "@/components/ui";
@@ -99,6 +103,7 @@ export default function Home() {
       <Footprint />
       <Privacy />
       <Get />
+      <Grow />
       <Faq />
       <Closing />
     </>
@@ -433,6 +438,54 @@ function Privacy() {
   );
 }
 
+/* ---------------------------------------------------------------- help it grow */
+
+function Grow() {
+  const ways = [
+    {
+      icon: Star,
+      title: "Star it on GitHub",
+      text: "Stars are how people find a free tool like this. They also help it qualify for a free code-signing certificate, so Windows stops warning when you install it.",
+      cta: <a href={SITE.github} className="btn btn-primary h-10 px-4 text-[14px]" rel="noopener"><Star className="size-4" /> Star on GitHub</a>,
+    },
+    {
+      icon: Lightbulb,
+      title: "Ask for what's missing",
+      text: "An idea, a screen that confused you, a bug. Every issue is read, and the app's Help menu fills in the form for you.",
+      cta: <a href={`${SITE.github}/issues/new/choose`} className="btn btn-secondary h-10 px-4 text-[14px]" rel="noopener">Open an issue</a>,
+    },
+    {
+      icon: Share2,
+      title: "Tell a friend",
+      text: "Know someone with a messy following list, or years of follow requests nobody answered? Send them the link.",
+      cta: <CopyLink url={`${SITE.url}/`} />,
+    },
+    {
+      icon: CodeXml,
+      title: "Improve the code",
+      text: "Python and Qt, with a test suite that runs on every change. Pull requests are welcome; the contributing guide explains how.",
+      cta: <a href={`${SITE.github}/blob/main/docs/CONTRIBUTING.md`} className="btn btn-secondary h-10 px-4 text-[14px]" rel="noopener">How to contribute</a>,
+    },
+  ];
+  return (
+    <section id="help" className="container-page mt-32 md:mt-40" aria-labelledby="help-title">
+      <SectionHead n="09" label="Help it grow"
+        title={<span id="help-title">Free, and made better <span className="serif-accent text-accent-bright">by you.</span></span>}
+        intro="No ads, no accounts, no paid plan. If SlowUnfollow saved you an afternoon, these take a minute." />
+      <div className="mt-12 grid gap-4 md:grid-cols-2">
+        {ways.map(({ icon: Icon, title, text, cta }, i) => (
+          <Reveal as="article" key={title} delay={i * 90} className="card card-hover flex flex-col p-7">
+            <Icon className="size-5 text-accent-bright" />
+            <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">{title}</h3>
+            <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">{text}</p>
+            <div className="mt-5">{cta}</div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------------------------------------------------------------- get it */
 
 function Get() {
@@ -466,6 +519,11 @@ function Get() {
               The installer isn&apos;t code-signed yet, so Windows may warn the first time (More info → Run anyway). It&apos;s
               built from the public source code by GitHub Actions, and you can{" "}
               <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">check that yours is that one</Link>.
+            </p>
+            <p className="mt-3 text-[13.5px] text-muted">
+              Free, with no paid plan. If it helps you,{" "}
+              <a href={SITE.github} className="text-accent-bright underline decoration-accent/40 underline-offset-4 hover:text-ink" rel="noopener">a ★ on GitHub</a>{" "}
+              helps other people find it.
             </p>
           </div>
           <div className="w-full min-w-0 max-w-xl">
@@ -502,7 +560,7 @@ function Faq() {
     <section id="faq" className="container-page mt-32 md:mt-40" aria-labelledby="faq-title">
       <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]">
         <div>
-          <SectionHead n="09" label="Questions" title={<span id="faq-title">Asked plainly, answered plainly.</span>} />
+          <SectionHead n="10" label="Questions" title={<span id="faq-title">Asked plainly, answered plainly.</span>} />
           <p className="mt-5 text-[15px] leading-relaxed text-muted">
             More in the{" "}
             <Link href="/guides" className="text-accent-bright underline decoration-accent/40 underline-offset-4 hover:text-ink">guides</Link> and the{" "}
