@@ -126,12 +126,13 @@ async function Hero() {
     <section className="relative isolate overflow-hidden pb-10 pt-36 md:pt-44">
       <div className="grid-fade absolute inset-0 -z-10" aria-hidden="true" />
       <div className="glow -z-10 left-1/2 top-24 h-[420px] w-[760px] -translate-x-1/2 bg-[radial-gradient(closest-side,#6d5dfc,transparent)]" aria-hidden="true" />
-      <div className="container-page flex flex-col items-center text-center">
+      <div className="container-page grid items-center gap-x-14 gap-y-14 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
         <p className="pill animate-rise">
           <span className="size-1.5 rounded-full bg-green shadow-[0_0_10px_#4ade80]" />
           Free · Anyone can check the code · v{version}
         </p>
-        <h1 className="h-display mt-7 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)]">
+        <h1 className="h-display mt-7 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] lg:text-[clamp(3.25rem,5.6vw,4.75rem)]">
           <span className="line-mask"><span style={{ "--d": "80ms" } as CSSProperties}>Who doesn&apos;t follow</span></span>
           <span className="line-mask">
             <span style={{ "--d": "190ms" } as CSSProperties}>
@@ -152,7 +153,7 @@ async function Hero() {
             );
           })}
         </ul>
-        <div className="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
+        <div className="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:240ms] lg:justify-start">
           <Link href="#get" className="btn btn-primary">
             Get it free for Windows <ArrowRight className="size-4" />
           </Link>
@@ -163,6 +164,20 @@ async function Hero() {
         <p className="mt-5 animate-rise font-mono text-[12px] text-faint [animation-delay:300ms]">
           v{version} · Windows 10 &amp; 11 · free, no account · nothing about you leaves your PC
         </p>
+      </div>
+      {/* The story, shaped like a phone story (9:16): the tortoise and the hare in one minute. Made in the
+          app's repository (video-illustrations/slow-and-steady-v2, fmt=story). */}
+      <figure className="mx-auto w-[min(300px,78vw)] animate-rise [animation-delay:300ms] lg:w-full">
+        <div className="overflow-hidden rounded-[2rem] bg-[#08080b] shadow-[0_0_0_1px_rgb(255_255_255/0.12),0_40px_90px_-40px_rgb(139_124_246/0.6)]">
+          <video className="block aspect-[9/16] h-auto w-full" autoPlay muted loop playsInline preload="metadata"
+                 poster="/videos/slow-and-steady-story-poster.jpg"
+                 aria-label="A one-minute line drawing with captions: a hare asks for a password, sprints through a row of balloons and runs into a wall that says Action blocked; a tortoise checks each balloon before letting it go, keeps the starred one, and reaches the finish flag on day 24.">
+            <source src="/videos/slow-and-steady-story.webm" type="video/webm" />
+            <source src="/videos/slow-and-steady-story.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption className="mt-3 text-center text-[12px] text-faint">The slow way, in one minute. The numbers are examples.</figcaption>
+      </figure>
       </div>
       <div className="container-page relative mt-16 animate-rise [animation-delay:360ms] md:mt-20">
         <WindowFrame src="/videos/app-demo-poster.jpg" video={{ mp4: "/videos/app-demo.mp4", webm: "/videos/app-demo.webm" }}
@@ -241,20 +256,7 @@ function Why() {
     <section className="container-page mt-32 md:mt-40" aria-labelledby="why-title">
       <SectionHead n="01" label="Why slow" title={<span id="why-title">Cleaning up shouldn&apos;t cost you your account.</span>}
                    intro="Most unfollow tools ask for your password and race through thousands of accounts. SlowUnfollow works the other way round." />
-      {/* The story in one minute (made in the app's repository, video-illustrations/slow-and-steady-v2).
-          Not autoplayed and not preloaded: it is 58 s long, and the hero already moves. */}
-      <Reveal as="figure" className="card mt-12 overflow-hidden">
-        <video className="block aspect-video h-auto w-full bg-[#0e0f13]" controls muted playsInline preload="none"
-               poster="/videos/slow-and-steady-lineart-poster.jpg"
-               aria-label="A one-minute line drawing with captions: a hare asks for a password, sprints through a row of balloons and runs into a wall that says Action blocked; a tortoise checks each balloon before letting it go, keeps the starred one, and reaches the finish flag on day 24.">
-          <source src="/videos/slow-and-steady-lineart.webm" type="video/webm" />
-          <source src="/videos/slow-and-steady-lineart.mp4" type="video/mp4" />
-        </video>
-        <figcaption className="px-6 py-4 text-[13px] text-faint">
-          The tortoise and the hare, in one minute. An illustration: the numbers are examples.
-        </figcaption>
-      </Reveal>
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="mt-12 grid gap-4 md:grid-cols-3">
         {items.map(({ icon: Icon, title, text }, i) => (
           <Reveal as="article" key={title} delay={i * 110} className="card card-hover p-7">
             <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-bright"><Icon className="size-5" /></span>

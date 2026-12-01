@@ -21,7 +21,7 @@ test("hero: the headline rises in, the checklist shows, both calls to action wor
 });
 
 test("hero: the app video plays by itself, muted and looping", async ({ page, browserName }) => {
-  const video = page.locator("video").first(); // the hero's; the story video in "Why slow" has controls instead
+  const video = page.locator('video[poster="/videos/app-demo-poster.jpg"]'); // the story video beside the headline is another one
   await expect(video).toHaveAttribute("poster", "/videos/app-demo-poster.jpg");
   // playsinline as an attribute: Firefox has no playsInline property, and iOS Safari reads the attribute
   expect(await video.evaluate((v: HTMLVideoElement) => v.muted && v.loop && v.autoplay && v.hasAttribute("playsinline")))

@@ -17,5 +17,5 @@ test("without JavaScript the FAQ, the menu and the tour's first page still work"
   await q.locator("summary").click();
   await expect(q).toHaveAttribute("open", "");
   await expect(page.locator('.tour-shot[data-on="true"]')).toBeVisible();
-  await expect(page.locator("video")).toHaveAttribute("poster", /poster/);
+  await expect(page.locator("video").first()).toHaveAttribute("poster", /poster/);
 });
