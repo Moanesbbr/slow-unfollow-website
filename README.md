@@ -41,6 +41,7 @@ After the first deploy: add the site to Google Search Console and Bing Webmaster
 | `public/screenshots/` | Copies of the app's `assets/screenshots/` (made from demo data, never a real account) |
 | `public/videos/` | The hero video and its poster, recorded from the real app (`npm run video`) |
 | `scripts/record_app_video.py` | Records that video |
+| `public/videos/slow-and-steady-lineart.*` | The one-minute tortoise-and-hare story in "Why slow". Its source and renderer are in the app's repository (`video-illustrations/slow-and-steady-v2/`) |
 
 ## Motion
 

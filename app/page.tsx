@@ -241,7 +241,20 @@ function Why() {
     <section className="container-page mt-32 md:mt-40" aria-labelledby="why-title">
       <SectionHead n="01" label="Why slow" title={<span id="why-title">Cleaning up shouldn&apos;t cost you your account.</span>}
                    intro="Most unfollow tools ask for your password and race through thousands of accounts. SlowUnfollow works the other way round." />
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
+      {/* The story in one minute (made in the app's repository, video-illustrations/slow-and-steady-v2).
+          Not autoplayed and not preloaded: it is 58 s long, and the hero already moves. */}
+      <Reveal as="figure" className="card mt-12 overflow-hidden">
+        <video className="block aspect-video h-auto w-full bg-[#0e0f13]" controls muted playsInline preload="none"
+               poster="/videos/slow-and-steady-lineart-poster.jpg"
+               aria-label="A one-minute line drawing with captions: a hare asks for a password, sprints through a row of balloons and runs into a wall that says Action blocked; a tortoise checks each balloon before letting it go, keeps the starred one, and reaches the finish flag on day 24.">
+          <source src="/videos/slow-and-steady-lineart.webm" type="video/webm" />
+          <source src="/videos/slow-and-steady-lineart.mp4" type="video/mp4" />
+        </video>
+        <figcaption className="px-6 py-4 text-[13px] text-faint">
+          The tortoise and the hare, in one minute. An illustration: the numbers are examples.
+        </figcaption>
+      </Reveal>
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
         {items.map(({ icon: Icon, title, text }, i) => (
           <Reveal as="article" key={title} delay={i * 110} className="card card-hover p-7">
             <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-bright"><Icon className="size-5" /></span>
