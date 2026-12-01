@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyCommand } from "@/components/copy-command";
+import { getProject } from "@/lib/github";
 import { SITE, shareMeta } from "@/lib/site";
 
 const description =
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
 const a = "text-accent-bright underline decoration-accent/40 underline-offset-4 hover:text-ink";
 const MAINTAINER = "https://github.com/Moanesbbr";
 
-export default function CodeSigning() {
+export default async function CodeSigning() {
+  const p = await getProject();
   return (
     <div className="container-page pt-36 md:pt-44">
       <div className="prose-guide mx-auto max-w-[720px]">
@@ -28,7 +30,8 @@ export default function CodeSigning() {
           Not yet. A code-signing certificate costs money every year, and the free ones for open-source projects go to
           projects that are already widely known. Until SlowUnfollow has one, Windows may show “Windows protected your
           PC” the first time: click <strong className="text-ink">More info</strong> →{" "}
-          <strong className="text-ink">Run anyway</strong>. Signing is planned; this page will say when it happens.
+          <strong className="text-ink">Run anyway</strong>. Signing is planned; this page will say when it happens. Until
+          then, the three checks below let you see for yourself that the file is the one built from the public code.
         </p>
 
         <h2>How a release is built</h2>
@@ -50,7 +53,8 @@ export default function CodeSigning() {
         <h2>Check that your file is the published one</h2>
         <p>
           Every file on the <a href={SITE.releases} className={a} rel="noopener">releases page</a> shows its SHA-256
-          fingerprint. To see your download&apos;s, open PowerShell in your Downloads folder and run:
+          fingerprint{p.sha256 && p.version ? <> (v{p.version}&apos;s is <code className="break-all">{p.sha256}</code>)</> : null}.
+          To see your download&apos;s, open PowerShell in your Downloads folder and run:
         </p>
         <div className="not-prose my-5">
           <CopyCommand lines={[`Get-FileHash .\\${SITE.installer} -Algorithm SHA256`]} />
@@ -58,6 +62,30 @@ export default function CodeSigning() {
         <p>
           The two must match exactly. The app&apos;s own updater does this check by itself: it refuses an installer
           whose SHA-256 doesn&apos;t match the one GitHub lists.
+        </p>
+
+        <h2>Check that GitHub built it</h2>
+        <p>
+          Each release gets a build attestation: a record, signed by GitHub, that says which workflow built the file,
+          from which commit of the public code. The{" "}
+          <a href={`${SITE.github}/attestations`} className={a} rel="noopener">attestations page</a> lists them. With
+          GitHub&apos;s command-line tool (<code>gh</code>) installed, check your file:
+        </p>
+        <div className="not-prose my-5">
+          <CopyCommand lines={[`gh attestation verify .\\${SITE.installer} --repo ${SITE.repo}`]} />
+        </div>
+        <p>It answers with the workflow and commit that built your file, or fails if the file isn&apos;t one of them.</p>
+
+        <h2>Check it with antivirus engines</h2>
+        <p>
+          VirusTotal checks a file with about 70 antivirus engines at once.{" "}
+          {p.virustotal ? (
+            <>v{p.version} was sent there when it was built: <a href={p.virustotal} className={a} rel="noopener">see its scan</a>.</>
+          ) : (
+            <>Drop the installer on <a href="https://www.virustotal.com/" className={a} rel="noopener">virustotal.com</a> to see what they say.</>
+          )}{" "}
+          Unsigned new files sometimes get one or two “generic” or “suspicious” flags from engines that distrust anything
+          unknown; the report names each engine, so you can judge for yourself.
         </p>
 
         <h2>Who builds it</h2>

@@ -4,16 +4,20 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("hero: the headline rises in, both calls to action work", async ({ page }) => {
+test("hero: the headline rises in, the checklist shows, both calls to action work", async ({ page }) => {
   const h1 = page.locator("h1");
-  await expect(h1).toHaveText(/Unfollow at a\s*human pace\./);
+  await expect(h1).toHaveText(/Who doesn't follow\s*you back\?/);
   // the masked lines finish their rise (no transform left once the animation is done)
   await expect.poll(() => h1.locator(".line-mask > span").first().evaluate((e) => getComputedStyle(e).transform),
                     { timeout: 4000 }).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
-  await expect(page.getByText("Free & open source · Early preview")).toBeVisible();
+  await expect(page.getByText(/Free · Anyone can check the code · v\d/)).toBeVisible();
+  await expect(page.getByRole("list", { name: "What it does" }).locator("li")).toHaveCount(5);
   await page.getByRole("link", { name: /Get it free for Windows/ }).click();
   await expect(page.locator("#get")).toBeInViewport({ ratio: 0.3 });
-  await expect(page.getByRole("link", { name: "View the source" })).toHaveAttribute("href", /github\.com\/.+\/slow-unfollow/);
+  // the second call to action: checked by where it points (the nav test scrolls to sections; a second
+  // click here would land while the smooth scroll to #get is still moving)
+  await expect(page.getByRole("link", { name: "Why you can trust it" })).toHaveAttribute("href", "#trust");
+  await expect(page.locator("#trust")).toHaveCount(1);
 });
 
 test("hero: the app video plays by itself, muted and looping", async ({ page, browserName }) => {

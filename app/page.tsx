@@ -6,28 +6,36 @@ import {
   CodeXml,
   Download,
   EyeOff,
-  FlaskConical,
-  HardDrive,
+  Hammer,
+  Hash,
   Image as ImageIcon,
   Lightbulb,
   Lock,
   MessageCircle,
   Moon,
+  ScanSearch,
   Send,
   Share2,
   ShieldCheck,
   Star,
+  UserRound,
   Users,
+  X,
   type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { CopyCommand } from "@/components/copy-command";
 import { CopyLink } from "@/components/copy-link";
 import { LiveActivity, Reveal, Tour, type TourStop } from "@/components/motion";
 import { PaceDiagram } from "@/components/pace-diagram";
+import { StarButton } from "@/components/star";
 import { GithubMark, JsonLd, SectionHead, TONE, WindowFrame } from "@/components/ui";
-import { FAQ, FEATURES, FOOTPRINT, GUIDES, INSTALL, INSTALL_STEPS, SAFETY, SITE, STEPS } from "@/lib/site";
+import { getProject, prettyDate } from "@/lib/github";
+import {
+  FAQ, FEATURES, FOOTPRINT, GUIDES, HERO_POINTS, INSTALL, INSTALL_STEPS, MAKER, SAFETY, SITE, STEPS, TRUST_DOES, TRUST_NEVER,
+} from "@/lib/site";
 
 const ICONS: Record<string, LucideIcon> = {
   send: Send,
@@ -101,7 +109,7 @@ export default function Home() {
       <Features />
       <Safety />
       <Footprint />
-      <Privacy />
+      <Trust />
       <Get />
       <Grow />
       <Faq />
@@ -112,7 +120,8 @@ export default function Home() {
 
 /* ---------------------------------------------------------------- hero */
 
-function Hero() {
+async function Hero() {
+  const version = (await getProject()).version ?? SITE.version;
   return (
     <section className="relative isolate overflow-hidden pb-10 pt-36 md:pt-44">
       <div className="grid-fade absolute inset-0 -z-10" aria-hidden="true" />
@@ -120,31 +129,39 @@ function Hero() {
       <div className="container-page flex flex-col items-center text-center">
         <p className="pill animate-rise">
           <span className="size-1.5 rounded-full bg-green shadow-[0_0_10px_#4ade80]" />
-          Free &amp; open source · Early preview {SITE.version}
+          Free · Anyone can check the code · v{version}
         </p>
         <h1 className="h-display mt-7 max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)]">
-          <span className="line-mask"><span style={{ "--d": "80ms" } as CSSProperties}>Unfollow at a</span></span>
+          <span className="line-mask"><span style={{ "--d": "80ms" } as CSSProperties}>Who doesn&apos;t follow</span></span>
           <span className="line-mask">
             <span style={{ "--d": "190ms" } as CSSProperties}>
-              <span className="serif-accent text-accent-bright">human</span> pace.
+              <span className="serif-accent text-accent-bright">you</span> back?
             </span>
           </span>
         </h1>
-        <p className="mt-6 max-w-2xl animate-rise text-[clamp(1.05rem,1.6vw,1.25rem)] leading-relaxed text-muted [animation-delay:160ms]">
-          See who doesn&apos;t follow you back and every follow request you sent that is still waiting, then clean up your
-          Instagram slowly while you work. From Instagram&apos;s own data download.{" "}
-          <span className="text-body">It never sees your password.</span>
-        </p>
+        <ul className="mt-8 grid w-fit max-w-full animate-rise gap-3 text-left [animation-delay:160ms]" aria-label="What it does">
+          {HERO_POINTS.map((t, i) => {
+            const last = i === HERO_POINTS.length - 1;
+            return (
+              <li key={t} className={`flex items-start gap-3 text-[clamp(1rem,1.5vw,1.15rem)] leading-snug ${last ? "font-medium text-ink" : "text-body"}`}>
+                <span className={`mt-px grid size-6 shrink-0 place-items-center rounded-full ${last ? "bg-accent/20 text-accent-bright" : "bg-green/15 text-green"}`}>
+                  {last ? <Lock className="size-3.5" /> : <Check className="size-3.5" strokeWidth={3} />}
+                </span>
+                {t}
+              </li>
+            );
+          })}
+        </ul>
         <div className="mt-9 flex animate-rise flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
           <Link href="#get" className="btn btn-primary">
             Get it free for Windows <ArrowRight className="size-4" />
           </Link>
-          <a href={SITE.github} className="btn btn-secondary" rel="noopener">
-            <GithubMark className="size-4" /> View the source
-          </a>
+          <Link href="#trust" className="btn btn-secondary">
+            <ShieldCheck className="size-4" /> Why you can trust it
+          </Link>
         </div>
         <p className="mt-5 animate-rise font-mono text-[12px] text-faint [animation-delay:300ms]">
-          v{SITE.version} · Windows 10 &amp; 11 · MIT license · nothing about you leaves your PC
+          v{version} · Windows 10 &amp; 11 · free, no account · nothing about you leaves your PC
         </p>
       </div>
       <div className="container-page relative mt-16 animate-rise [animation-delay:360ms] md:mt-20">
@@ -161,7 +178,7 @@ function Hero() {
 function Marquee() {
   const items = ["Never sees your password", "150–200 actions a day at most", "A live check before every click",
     "48 h pause at the first sign of a block", "Quit stops everything", "Your keep list wins, always",
-    "Every request you sent, even from 2016", "Your data stays on your PC", "Free & open source (MIT)", "Windows 10 & 11"];
+    "Every request you sent, even from 2016", "Your data stays on your PC", "Free, and anyone can read the code", "Windows 10 & 11"];
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden || undefined}>
       {items.map((t) => (
@@ -416,24 +433,134 @@ function Footprint() {
 
 /* ---------------------------------------------------------------- privacy */
 
-function Privacy() {
-  const items = [
-    { icon: HardDrive, title: "Everything stays on your PC", text: "Snapshots, settings, your keep list and what's done live in %APPDATA%\\SlowUnfollow. One button deletes all of it." },
-    { icon: Lock, title: "Never sees your password", text: "The sign-in lives in the app's own Chrome profile on your PC. The app can act with it, and never sends it anywhere." },
-    { icon: FlaskConical, title: "Open source, MIT", text: "No accounts, servers or telemetry. Read every line: each installer is built from the public code by GitHub Actions. The only request besides Instagram is a daily check for a new version, with nothing about you in it." },
+const linkCls = "inline-flex items-center gap-1.5 text-[14px] text-accent-bright hover:text-ink";
+
+async function Trust() {
+  const p = await getProject();
+  const version = p.version ?? SITE.version;
+  const checks: { icon: LucideIcon; title: string; text: ReactNode; link: ReactNode }[] = [
+    {
+      icon: Hammer,
+      title: "Built by GitHub, in public",
+      text: "Every installer is built on GitHub's servers from the public code, never on someone's own computer. GitHub keeps a signed record of each build that anyone can check.",
+      link: <a href={`${SITE.github}/attestations`} className={linkCls} rel="noopener">See the build records <ArrowRight className="size-4" /></a>,
+    },
+    {
+      icon: Hash,
+      title: "Its fingerprint must match",
+      text: (
+        <>
+          Every file has a SHA-256 fingerprint: change one byte and it no longer matches. v{version}&apos;s is{" "}
+          <code className="break-all font-mono text-[12.5px] text-body">{p.sha256 ?? "listed on the releases page"}</code>.
+        </>
+      ),
+      link: <Link href="/code-signing" className={linkCls}>Check yours in one command <ArrowRight className="size-4" /></Link>,
+    },
+    {
+      icon: ScanSearch,
+      title: "Checked by ~70 antivirus engines",
+      text: p.virustotal
+        ? `v${version} was sent to VirusTotal, which checks a file with about 70 antivirus engines at once. See what they say.`
+        : "VirusTotal checks a file with about 70 antivirus engines at once. Drop the installer on its page to see what they say.",
+      link: p.virustotal
+        ? <a href={p.virustotal} className={linkCls} rel="noopener">See this version&apos;s scan <ArrowRight className="size-4" /></a>
+        : <a href="https://www.virustotal.com/" className={linkCls} rel="noopener">Open VirusTotal <ArrowRight className="size-4" /></a>,
+    },
+  ];
+  const alive = [
+    { k: p.stars === null ? "–" : p.stars.toLocaleString("en-US"), v: "people starred it on GitHub", href: `${SITE.github}/stargazers` },
+    { k: `v${version}`, v: p.released ? `latest version, out ${prettyDate(p.released)}` : "latest version", href: SITE.releases },
+    { k: p.lastChange ? prettyDate(p.lastChange) : "–", v: "last change to the code", href: `${SITE.github}/commits/main` },
+    { k: p.tests === "passing" ? "Passing" : p.tests === "failing" ? "Being fixed" : "–", v: "its tests, run on every change", href: p.testsUrl },
   ];
   return (
-    <section className="container-page mt-32 md:mt-40" aria-labelledby="priv-title">
-      <SectionHead n="07" label="Your data" title={<span id="priv-title">Your data stays on your PC.</span>} />
-      <div className="mt-12 grid gap-4 md:grid-cols-3">
-        {items.map(({ icon: Icon, title, text }, i) => (
-          <Reveal as="article" key={title} delay={i * 110} className="card card-hover p-7">
-            <Icon className="size-5 text-accent-bright" />
-            <h3 className="mt-5 font-display text-lg font-semibold tracking-tight text-ink">{title}</h3>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{text}</p>
+    <section id="trust" className="container-page mt-32 md:mt-40" aria-labelledby="trust-title">
+      <SectionHead n="07" label="Why trust it"
+        title={<span id="trust-title">Nothing hidden. <span className="serif-accent text-green">Check it yourself.</span></span>}
+        intro="Open source means the app's whole code is public: anyone can read exactly what it does. So you don't have to take anyone's word for it. Here is what it does, what it never does, and how to check." />
+
+      <div className="mt-12 grid gap-4 md:grid-cols-2">
+        <Reveal as="article" className="card p-7">
+          <h3 className="font-display text-lg font-semibold tracking-tight text-ink">What it does</h3>
+          <ul className="mt-5 space-y-3.5">
+            {TRUST_DOES.map((t) => (
+              <li key={t} className="flex gap-3 text-[15px] leading-snug text-body">
+                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-green/15 text-green"><Check className="size-3" strokeWidth={3} /></span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal as="article" delay={110} className="card p-7">
+          <h3 className="font-display text-lg font-semibold tracking-tight text-ink">What it never does</h3>
+          <ul className="mt-5 space-y-3.5">
+            {TRUST_NEVER.map((t) => (
+              <li key={t} className="flex gap-3 text-[15px] leading-snug text-body">
+                <span className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-pink/15 text-pink"><X className="size-3" strokeWidth={3} /></span>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+
+      <h3 className="mt-16 font-display text-2xl font-semibold tracking-tight text-ink">Check the download</h3>
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">
+        Three free ways to know the file you got is the one built from the public code, and nothing else.
+      </p>
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {checks.map(({ icon: Icon, title, text, link }, i) => (
+          <Reveal as="article" key={title} delay={i * 110} className="card card-hover flex flex-col p-7">
+            <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-bright"><Icon className="size-5" /></span>
+            <h4 className="mt-6 font-display text-lg font-semibold tracking-tight text-ink">{title}</h4>
+            <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-muted">{text}</p>
+            <div className="mt-5">{link}</div>
           </Reveal>
         ))}
       </div>
+
+      <h3 className="mt-16 font-display text-2xl font-semibold tracking-tight text-ink">Alive and looked after</h3>
+      <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-muted">Straight from GitHub, updated every hour.</p>
+      <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line md:grid-cols-4">
+        {alive.map((f, i) => (
+          <Reveal as="li" key={f.v} delay={i * 90} className="bg-bg">
+            <a href={f.href} rel="noopener" className="block h-full p-6 transition-colors hover:bg-white/[0.03] md:p-7">
+              <span className="block h-display text-2xl md:text-3xl">{f.k}</span>
+              <span className="mt-2 block text-[14px] leading-snug text-muted">{f.v}</span>
+            </a>
+          </Reveal>
+        ))}
+      </ul>
+
+      <Reveal as="article" className="card mt-4 grid gap-6 p-7 md:grid-cols-[auto_1fr] md:p-9">
+        {p.avatar ? (
+          <Image src={p.avatar} alt={`${MAKER.name}, who makes SlowUnfollow`} width={88} height={88}
+                 className="size-[88px] rounded-full shadow-[0_0_0_1px_rgb(255_255_255/0.12)]" />
+        ) : (
+          <span className="grid size-[88px] place-items-center rounded-full bg-accent-soft text-accent-bright"><UserRound className="size-9" /></span>
+        )}
+        <div>
+          <p className="eyebrow">Who makes it</p>
+          <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink">
+            A real person, <span className="serif-accent text-accent-bright">not a company.</span>
+          </h3>
+          {MAKER.story.map((t) => (
+            <p key={t} className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">{t}</p>
+          ))}
+          <p className="mt-4 text-[15px] text-body">
+            <a href={MAKER.github} className="font-medium text-ink hover:text-accent-bright" rel="noopener">{MAKER.name}</a>
+            <span className="text-faint"> · maker of SlowUnfollow</span>
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a href={`${SITE.github}/issues/new/choose`} className="btn btn-secondary h-10 px-4 text-[14px]" rel="noopener">
+              <MessageCircle className="size-4" /> Ask me something
+            </a>
+            <a href={MAKER.github} className="btn btn-secondary h-10 px-4 text-[14px]" rel="noopener">
+              <GithubMark className="size-4" /> GitHub profile
+            </a>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }
@@ -446,7 +573,7 @@ function Grow() {
       icon: Star,
       title: "Star it on GitHub",
       text: "Stars are how people find a free tool like this. They also help it qualify for a free code-signing certificate, so Windows stops warning when you install it.",
-      cta: <a href={SITE.github} className="btn btn-primary h-10 px-4 text-[14px]" rel="noopener"><Star className="size-4" /> Star on GitHub</a>,
+      cta: <StarButton why size="sm" />,
     },
     {
       icon: Lightbulb,
@@ -515,11 +642,24 @@ function Get() {
               <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">Verify the installer</Link> ·{" "}
               <Link href="/privacy" className="underline decoration-line underline-offset-4 hover:text-ink">Privacy policy</Link>
             </p>
-            <p className="mt-2 text-[12.5px] text-faint">
-              The installer isn&apos;t code-signed yet, so Windows may warn the first time (More info → Run anyway). It&apos;s
-              built from the public source code by GitHub Actions, and you can{" "}
-              <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">check that yours is that one</Link>.
-            </p>
+            <aside className="mt-6 rounded-2xl bg-amber/[0.06] p-5 shadow-[inset_0_0_0_1px_rgb(251_191_36/0.18)]">
+              <p className="text-[14px] font-semibold text-ink">Windows may warn you the first time</p>
+              <ol className="mt-3 flex flex-wrap items-center gap-2 text-[13px]" aria-label="What to click">
+                {["“Windows protected your PC”", "More info", "Run anyway"].map((s, i) => (
+                  <li key={s} className="flex items-center gap-2">
+                    {i > 0 && <ArrowRight className="size-3.5 text-faint" aria-hidden="true" />}
+                    <span className={`rounded-lg px-2.5 py-1 ${i ? "bg-white/[0.08] font-medium text-ink" : "text-muted"}`}>{s}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                The installer isn&apos;t code-signed yet: a certificate costs money every year, and the free ones for
+                open-source projects go to projects people already know. It&apos;s built from the public code by GitHub,
+                and you can <Link href="/code-signing" className="underline decoration-line underline-offset-4 hover:text-ink">check
+                that yours is that one</Link>. Each <a href={SITE.github} className="underline decoration-line underline-offset-4 hover:text-ink" rel="noopener">GitHub
+                star</a> brings free signing closer.
+              </p>
+            </aside>
             <p className="mt-3 text-[13.5px] text-muted">
               Free, with no paid plan. If it helps you,{" "}
               <a href={SITE.github} className="text-accent-bright underline decoration-accent/40 underline-offset-4 hover:text-ink" rel="noopener">a ★ on GitHub</a>{" "}

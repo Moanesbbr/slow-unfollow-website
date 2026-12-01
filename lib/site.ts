@@ -14,13 +14,17 @@ function siteUrl(): string {
 export const SITE = {
   name: "SlowUnfollow",
   url: siteUrl(),
-  title: "SlowUnfollow: unfollow on Instagram at a human pace",
-  tagline: "Unfollow at human pace. Never sees your password.",
+  title: "SlowUnfollow: see who doesn't follow you back on Instagram",
+  /** The slogan, in simple English for visitors whose first language isn't English (the hero, the
+   *  share images and the app's README say the same). */
+  tagline: "Who doesn't follow you back? Unfollow them slowly.",
   // ≤160 characters: what search results show in full
   description:
-    "Free, open-source Windows app: see who doesn't follow you back on Instagram and every request you sent, then clean up slowly. Never sees your password.",
-  version: "0.1.3",
-  updated: "2026-11-30",
+    "Free Windows app: see who doesn't follow you back on Instagram and every request you sent, then unfollow slowly. Never sees your password.",
+  /** Shown when GitHub can't be asked; the live version comes from the latest release (lib/github.ts). */
+  version: "0.3.0",
+  updated: "2026-12-01",
+  repo: "Moanesbbr/slow-unfollow",
   github: "https://github.com/Moanesbbr/slow-unfollow",
   /** Always the newest installer (the release carries a copy without the version in its name). */
   download: "https://github.com/Moanesbbr/slow-unfollow/releases/latest/download/SlowUnfollow-setup.exe",
@@ -41,6 +45,39 @@ export const SITE = {
     "open source Instagram tool",
   ],
 } as const;
+
+/** The hero's checklist under "Who doesn't follow you back?": five ticks, in simple English. */
+export const HERO_POINTS = [
+  "Find them all, from Instagram's own data download",
+  "Unfollow them slowly, in the background, while you work",
+  "See every follow request you sent that is still waiting",
+  "Free, with no account to create",
+  "Never sees your password",
+];
+
+/** "Why trust it": said plainly for people who don't know what open source means. */
+export const TRUST_DOES = [
+  "Reads the data download you request yourself, on Instagram's own page",
+  "Works on your PC, in its own Chrome window, signed in by you",
+  "Checks each person live on Instagram right before it acts",
+  "Asks GitHub once a day whether a new version is out (nothing about you in it)",
+];
+export const TRUST_NEVER = [
+  "See your password: you type it on Instagram's own login page",
+  "Send your lists or your data anywhere: no accounts, servers or trackers",
+  "Cost anything, show ads or upsell a paid plan",
+  "Hide anything: every line of its code is public, so anyone can check",
+];
+
+/** Who makes it, so visitors see a real person behind the app. Written in the maker's own voice. */
+export const MAKER = {
+  name: "Moanesbbr",
+  github: "https://github.com/Moanesbbr",
+  story: [
+    "I wrote a small script to tidy my own Instagram slowly, because fast unfollow tools ask for your password and act in bursts. It ran on my own account for weeks, and every safety rule in SlowUnfollow comes from what that taught me.",
+    "Then I turned it into an app anyone can use, and made it free and open: I wanted the tool to exist, not to sell it. Questions and bug reports on GitHub reach me directly.",
+  ],
+};
 
 /** Installing the app: what the download page and llms-full.txt say. */
 export const INSTALL_STEPS = [
@@ -181,12 +218,16 @@ export const FAQ = [
     a: "Yes. It is open source under the MIT license, with no pricing, no accounts, no servers and no telemetry. Everything runs and stays on your PC.",
   },
   {
+    q: "What does “open source” mean, and why should I trust it?",
+    a: "It means the app's complete code is public: anyone can read it, check what it does and build it themselves. Nothing can be hidden in it, like a tracker or something that grabs your password, without people being able to see it. Every installer is also built by GitHub from that public code, never on someone's own computer, and you can check that the file you downloaded is that one (see Verify the installer).",
+  },
+  {
     q: "How do I install and update it?",
     a: "Download SlowUnfollow-setup.exe and run it: no Python or administrator rights needed. Once a day the app asks GitHub whether a new version is out (nothing about you is sent) and offers to install it with one click; the cleanup pauses for the update and carries on after it. You can turn the check off in Settings.",
   },
   {
     q: "Why does Windows say “Windows protected your PC”?",
-    a: "The installer isn't code-signed yet, so Windows doesn't know it. Click More info → Run anyway. Every installer is built from the public source code by GitHub Actions, and signing through a free program for open-source projects is planned.",
+    a: "The installer isn't code-signed yet, so Windows doesn't know it. Click More info → Run anyway. Every installer is built from the public source code by GitHub Actions, and you can check yours (Verify the installer). Free signing for open-source projects goes to projects people already know: GitHub stars help it qualify.",
   },
   {
     q: "Does it see my Instagram password?",

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "SlowUnfollow: unfollow on Instagram at a human pace. Free, open-source Windows app that never sees your password.";
+export const alt = "SlowUnfollow: see who doesn't follow you back on Instagram, then unfollow them slowly. A free Windows app that never sees your password.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,15 +41,15 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.02 }}>
-            Unfollow at a human pace.
+          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.02 }}>
+            Who doesn&apos;t follow you back?
           </div>
           <div style={{ marginTop: 28, fontSize: 32, color: "#c9c9cf", lineHeight: 1.35, maxWidth: 940 }}>
-            See who doesn&apos;t follow you back and every request you sent. Clean up Instagram slowly, from your own data.
+            See who doesn&apos;t follow you back and every request you sent. Unfollow them slowly, from Instagram&apos;s own download.
           </div>
         </div>
         <div style={{ display: "flex", gap: 14, fontSize: 24, color: "#c9c9cf" }}>
-          {["Free & open source", "Windows 10 & 11", "Never sees your password"].map((t) => (
+          {["Free, code anyone can read", "Windows 10 & 11", "Never sees your password"].map((t) => (
             <div
               key={t}
               style={{

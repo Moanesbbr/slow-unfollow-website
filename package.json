@@ -1,7 +1,7 @@
 {
   "name": "slowunfollow-website",
   "version": "0.1.0",
-  "description": "Website of SlowUnfollow, the free, open-source Windows app that cleans up Instagram at a human pace.",
+  "description": "Website of SlowUnfollow, the free, open-source Windows app that shows who doesn't follow you back on Instagram and unfollows them slowly.",
   "private": true,
   "license": "MIT",
   "repository": {

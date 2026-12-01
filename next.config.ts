@@ -12,7 +12,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // the maker's GitHub picture (Trust section), only that account's, as GitHub's API links it
+    remotePatterns: [{ protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/78867521", search: "?v=4" }],
+  },
   turbopack: {
     rules: {
       "*.css": {

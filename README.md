@@ -1,9 +1,12 @@
 # SlowUnfollow website
 
 The website of [SlowUnfollow](https://github.com/Moanesbbr/slow-unfollow), the free, open-source
-Windows app that cleans up Instagram at a human pace: one landing page, three guides, a privacy page.
+Windows app that shows who doesn't follow you back on Instagram and unfollows them slowly: one landing page, three guides, a privacy page.
 Next.js 16 (App Router, Cache Components), Tailwind CSS 4, fully static. No analytics, no cookies, no
-trackers: the app has no telemetry, and its website doesn't either.
+trackers: the app has no telemetry, and its website doesn't either. The live numbers (stars, latest
+version and its SHA-256, last change, tests) come from GitHub's public API on the server, cached for an
+hour (`lib/github.ts`); visitors' browsers never contact GitHub. Set `GITHUB_TOKEN` on Vercel to lift
+GitHub's 60-calls-an-hour limit if builds ever hit it.
 
 ```bash
 npm install
@@ -29,6 +32,7 @@ After the first deploy: add the site to Google Search Console and Bing Webmaster
 | | |
 |---|---|
 | `lib/site.ts` | **All the words**: name, URL, features, steps, safety rules, FAQ, guides. Edit content here |
+| `lib/github.ts` | The live facts from GitHub (stars, latest release, SHA-256, VirusTotal link, tests), cached an hour |
 | `lib/llms.ts` | `/llms.txt` and `/llms-full.txt`, built from the same content |
 | `app/page.tsx` | The landing page, its sections and its JSON-LD |
 | `app/guides/` | The guides (one page per entry in `GUIDES`) |
@@ -102,7 +106,7 @@ What they check:
   - Security headers are present.
   - None of the words the project rules out appear.
 - **Links:** every internal link and anchor resolves, and external links go only to the project's
-  GitHub repository, with `rel="noopener"`.
+  GitHub repository, the privacy policies the privacy page names, and VirusTotal, with `rel="noopener"`.
 - **Accessibility:**
   - No serious or critical axe findings (WCAG 2.1 AA) on any page, desktop and phone.
   - The skip link works from the keyboard.

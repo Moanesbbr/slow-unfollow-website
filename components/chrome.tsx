@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { StarCount } from "./star";
 import { GithubMark, Logo } from "./ui";
 
 const LINKS = [
@@ -38,6 +39,7 @@ export function Nav() {
              aria-label="Star SlowUnfollow on GitHub" rel="noopener">
             <GithubMark className="size-4" />
             <span>Star</span>
+            <StarCount />
           </a>
           <Link href="/#get" className="btn btn-primary h-10 px-4 text-[14px]">
             Get it free
@@ -77,7 +79,7 @@ export function Footer() {
             SlowUnfollow
           </Link>
           <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-muted">
-            Free and open source (MIT). Requires {SITE.requirements}. Nothing about you leaves your PC: no accounts, no servers,
+            Free, and anyone can read its code (open source, MIT). Requires {SITE.requirements}. Nothing about you leaves your PC: no accounts, no servers,
             no telemetry.
           </p>
         </div>
@@ -87,6 +89,7 @@ export function Footer() {
             <li><Link className="text-muted hover:text-ink" href="/#how">How it works</Link></li>
             <li><Link className="text-muted hover:text-ink" href="/#features">Features</Link></li>
             <li><Link className="text-muted hover:text-ink" href="/#safety">How it lowers the risk</Link></li>
+            <li><Link className="text-muted hover:text-ink" href="/#trust">Why trust it</Link></li>
             <li><Link className="text-muted hover:text-ink" href="/#faq">FAQ</Link></li>
           </ul>
         </div>

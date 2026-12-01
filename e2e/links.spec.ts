@@ -24,8 +24,8 @@ test("every link on every page goes somewhere real", async ({ page, request, bas
       await expect(page.locator(`#${hash}`), href).toHaveCount(1);
     }
   }
-  // external links: the project itself and the privacy policies of the services the app talks to.
-  // No trackers, no third-party embeds.
+  // external links: the project itself, the privacy policies of the services the app talks to, and
+  // VirusTotal (where anyone can see the installer's scan). No trackers, no third-party embeds.
   const allowed = [
     /^https:\/\/github\.com\/Moanesbbr(\/slow-unfollow|\/?$)/,
     /^https:\/\/privacycenter\.instagram\.com\/policy\/?$/,
@@ -33,6 +33,7 @@ test("every link on every page goes somewhere real", async ({ page, request, bas
     /^https:\/\/policies\.google\.com\/privacy$/,
     /^https:\/\/discord\.com\/privacy$/,
     /^https:\/\/vercel\.com\/legal\/privacy-policy$/,
+    /^https:\/\/www\.virustotal\.com\/(gui\/file\/[0-9a-f]{64})?$/,
   ];
   for (const href of external) expect(allowed.some((r) => r.test(href)), href).toBe(true);
 });
